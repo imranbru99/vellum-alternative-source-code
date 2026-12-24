@@ -8,6 +8,7 @@
   if (links.length) links.at(-1).classList.add('on');
   if (document.body.classList.contains('app')) {
     const es = new EventSource('/app/events'); window.live = es;
+    addEventListener('pagehide', () => es.close()); addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
     es.addEventListener('notification', e => {
       const d = JSON.parse(e.data), u = $('#unread'); u.hidden = false; u.textContent = +(u.textContent || 0) + 1;
       const t = document.createElement('a'); t.className = 'toast'; t.textContent = d.title; t.href = d.href || '/app/notifications'; document.body.append(t); setTimeout(() => t.remove(), 6000);
