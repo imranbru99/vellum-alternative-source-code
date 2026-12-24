@@ -1,0 +1,5 @@
+{{define "extradocs"}}<h2>Call a prompt</h2><pre>curl -X POST {{.Base}}/api/v1/prompts/support-reply/execute \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{"inputs": {"customer": "Rana", "message": "Where is my parcel?"}}'</pre><p>The answer contains <code>call_id</code>, <code>version</code>, <code>output</code>, <code>tokens</code> and <code>millis</code>. Add <code>"environment": "staging"</code> to use the staging release.</p><h2>Call a workflow</h2><pre>curl -X POST {{.Base}}/api/v1/workflows/answer-a-ticket/execute \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{"inputs": {"customer": "Rana", "message": "Where is my parcel?"}}'</pre><h2>Rate an answer</h2><p>Send <code>{"rating": "good"}</code> or <code>"bad"</code> to <code>POST /api/v1/calls/{id}/rating</code>.</p>{{end}}

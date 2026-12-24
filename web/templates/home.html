@@ -1,0 +1,10 @@
+{{define "page"}}{{template "pubtop" .}}<section class="wrap hero"><h1>Test every prompt before your customers do</h1><div><p class="lead">Proofmark keeps the versions, runs the tests and controls what goes live. Your software calls one address and always gets the approved prompt.</p><p class="row"><a class="btn" href="/register">Create a workspace</a><a class="btn ghost" href="{{.Brand.Repo}}">Read the source</a></p></div></section>
+<div class="wrap"><img class="shot" src="/static/shot.jpg" alt="The prompt editor with versions, a trial run and release controls" width="1400" height="875"></div>
+<section class="wrap sample"><div><h2>The gate holds</h2><p>In the demo workspace, version 1 of the support reply never mentions tracking or refunds, so it fails two of four tests. Production asks for 100%, and the release is refused. Version 2 passes all four.</p></div><div class="proof"><div><span class="stamp">v1</span><b>2 of 4 passed</b><em>Refused</em></div><div><span class="stamp live">v2</span><b>4 of 4 passed</b><em>In production</em></div></div></section>
+<section class="wrap"><h2>From first draft to production</h2><div class="feats">{{range .Brand.Features}}<section><span class="fi">{{icon .Icon}}</span><h3>{{.Title}}</h3><p>{{.Text}}</p></section>{{end}}</div></section>
+<section class="wrap sample"><div><h2>One call from your software</h2><p>Release another version and the next request uses it. Nothing to redeploy.</p></div><pre>POST /api/v1/prompts/support-reply/execute
+{"inputs": {"customer": "Rana",
+            "message": "Where is my parcel?"}}
+
+{"version": 2, "output": "Hello Rana, …",
+ "tokens": 0, "millis": 0, "call_id": 41}</pre></section><section class="wrap"><h2>Plans</h2>{{template "plans" .}}</section>{{template "pubend" .}}{{end}}
