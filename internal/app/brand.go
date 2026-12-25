@@ -34,5 +34,5 @@ var Brand = platform.Brand{
 	},
 	Metrics:   map[string]string{"calls": "calls"},
 	About:     []string{"A prompt is a piece of your product, yet it is often edited in place with no history and no tests. Proofmark gives it both.", "The path is always the same: save a version, run the suite, release it, watch the calls."},
-	DocsIntro: "Call released prompts and workflows from your own software, rate answers and manage every module.",
+	DocsIntro: "Call released prompts and workflows from your own software, rate answers and manage your prompts and data.",
 }
