@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 		{Href: "/app/prompts", Label: "Prompts", Icon: "file", Min: "viewer"}, {Href: "/app/compare", Label: "Compare", Icon: "layers", Min: "editor"}, {Href: "/app/suites", Label: "Test suites", Icon: "check", Min: "viewer"}, {Href: "/app/cases", Label: "Test cases", Icon: "list", Min: "viewer"},
 		{Href: "/app/workflows", Label: "Workflows", Icon: "bolt", Min: "viewer"}, {Href: "/app/calls", Label: "Calls", Icon: "chart", Min: "viewer"}, {Href: "/app/models", Label: "Models", Icon: "cpu", Min: "manager"},
 	},
-	Metrics:   map[string]string{"calls": "calls"},
+	Metrics: map[string]string{"calls": "calls"},
+	Post: platform.Post{Title: "Change one word, test everything", Summary: "Prompts deserve the care you give to code.",
+		Body: "A prompt looks like a note, so people edit it like one. They improve an answer for one customer and spoil it for three others without noticing.\n\nCollect the cases that went wrong before. Ten real ones are worth more than a hundred invented ones. Write down what a good answer must contain and what it must never say. Run all of them after each change, however small.\n\nIn Proofmark a release gate stops a version that has not reached its pass rate. That rule feels strict exactly until the first time it saves you."},
 	About:     []string{"A prompt is a piece of your product, yet it is often edited in place with no history and no tests. Proofmark gives it both.", "The path is always the same: save a version, run the suite, release it, watch the calls."},
 	DocsIntro: "Call released prompts and workflows from your own software, rate answers and manage your prompts and data.",
 }
